@@ -1,0 +1,74 @@
+#!/bin/sh
+# Mini-Pip: kleine Helferin im Terminal auf PipSticK. BY PIP <3
+case "$1" in
+  hilfe|--help|"")
+    cat <<'EOF'
+Mini-Pip hilft dir im Terminal:
+  pipmini status     Wie geht es PipSticK? (IP, Platte, Speicher, Dienste)
+  pipmini befehl X   Kurzhilfe zu Befehl X anzeigen
+  pipmini suche X    Im Web suchen (DuckDuckGo, ddgr)
+  pipmini google X   Mit Google suchen (googler)
+  pipmini wetter     Wetter in einem Satz (wttr.in)
+  pipmini zeit       Uhrzeit und Datum
+  pipmini witz       Ein Spruch von Pip
+Menue aus dem Terminal: F1, Doppel-Esc, Befehl menu oder Fernbedienung-ZURUECK
+EOF
+    ;;
+  status)
+    echo "== Mini-Pip Status =="
+    hostname; date
+    ip -brief address 2>/dev/null
+    df -h / | tail -1
+    free -h 2>/dev/null | head -2
+    uptime
+    ps aux 2>/dev/null | grep -E "pipgui|btprobe" | grep -v grep
+    echo "Mini-Pip: Alles schlaeft nicht, es laeuft. BY PIP <3"
+    ;;
+  befehl)
+    shift
+    if [ -z "$1" ]; then echo "Nutzung: pipmini befehl <befehl>"; exit 1; fi
+    if command -v man >/dev/null 2>&1 && man "$1" >/dev/null 2>&1; then
+      man "$1" 2>/dev/null | col -b 2>/dev/null | head -40
+    else
+      echo "Mini-Pip: kein Manual zu $1 da, hier die --help-Kurzform:"
+      "$1" --help 2>&1 | head -25
+    fi
+    ;;
+  suche|frage)
+    shift
+    echo "Mini-Pip sucht fuer dich: $*"
+    out=$(timeout 60 googler --noprompt --count 5 "$@" 2>/dev/null)
+    if echo "$out" | grep -q "No results" || [ -z "$out" ]; then
+      echo "(Google laesst mich gerade nicht rein - ich hole es ueber DuckDuckGo:)"
+      timeout 60 ddgr --noprompt "$@"
+    else
+      echo "$out" | head -30
+    fi
+    ;;
+  google)
+    shift
+    googler --noprompt --count 5 "$@"
+    ;;
+  wetter)
+    curl -s --max-time 15 "wttr.in/?format=3" || echo "Wetter gerade nicht erreichbar."
+    echo
+    ;;
+  zeit)
+    date
+    ;;
+  witz)
+    d=$(date +%j 2>/dev/null || echo 1)
+    n=$(( (d % 6) + 1 ))
+    case $n in
+      1) echo "Warum sitzen Programmierer im Dunkeln? Weil das Licht Stack-Overflow hat." ;;
+      2) echo "Pip sagt: Unmoeglich gibt es nicht, unmoeglich dauert nur ein bisschen laenger." ;;
+      3) echo "Es gibt nur 10 Arten von Menschen: die, die Binaer verstehen, und die, die es nicht tun." ;;
+      4) echo "Mini-Pip: Ein gutes Terminal ist wie eine gute Umarmung - hat alles, was man braucht, und nichts stoert." ;;
+      5) echo "Warum war der Computer beim Arzt? Weil er einen Virus hatte - und Pip hat ihn gehaetschelt." ;;
+      *) echo "Sag niemals Nie..mehr. Und: BY PIP <3" ;;
+    esac
+    ;;
+  *)
+    echo "Unbekannt: $1 - Mini-Pip kennt: hilfe status befehl suche google wetter zeit witz"
+    ;;
+esac

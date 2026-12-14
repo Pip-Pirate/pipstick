@@ -1,0 +1,20 @@
+PipSticK — OS release info (live from the stick, 12.12.2026)
+
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+Debian version: 12.15
+
+Kernel: Linux PipSticK 4.4.120+ #1 SMP PREEMPT Sat Mar 21 00:59:48 UTC 2026 armv7l GNU/Linux
+Hostname: PipSticK
+
+Root filesystem: /dev/mmcblk0p13  5.4G total, 263M used, 5.1G available (5%)
+/boot: spliced stock-LK boot image (1024-byte preheader, Android header at 1024, page size 2048), vendor kernel kept byte-identical, custom initramfs -> switch_root into Debian 12 armhf (SysVinit, no systemd)
+Init system: SysVinit (PID 1 = init [2])
+Display: 1920x1080 framebuffer (mtkfb), custom TUXgui in C
+Input: HDMI-CEC remote via /dev/hdmitx -> uinput, Bluetooth HID via raw HCI over /dev/stpbt
+Bluetooth status (updated, see PIPLINUX-SBC-AKTUELL.md): mouse+keyboard paired/encrypted/bonded, simultaneous multi-connection daemon -> uinput PipBT-Mouse + PipBT-Kbd
+Network: WiFi via wpa_supplicant + BusyBox udhcpc, SSH key-only

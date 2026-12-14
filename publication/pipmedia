@@ -1,0 +1,20 @@
+#!/bin/sh
+# Pip-Media: Datei in die USB-Datenpartition (PIPDATA) legen, die der LG sieht.
+IMG=/root/pip-mass.img
+UDC=/sys/kernel/config/usb_gadget/g1/UDC
+case "$1" in
+  liste|"")
+    echo "Inhalt von PIPDATA:"
+    mdir -i "$IMG" ::
+    echo "Tipp: pipmedia <datei> legt eine Datei hinein (Video, Foto, Musik)."
+    ;;
+  *)
+    if [ ! -f "$1" ]; then echo "Datei nicht gefunden: $1"; exit 1; fi
+    echo "USB-Laufwerk kurz trennen, Datei reinschreiben, wieder verbinden ..."
+    echo "" > "$UDC"; sleep 1
+    mcopy -o -i "$IMG" "$1" ::
+    echo 11271000.usb > "$UDC"; sleep 1
+    echo "Drin! Jetzt am LG unter USB/Medienplayer nach PIPDATA schauen."
+    mdir -i "$IMG" ::
+    ;;
+esac

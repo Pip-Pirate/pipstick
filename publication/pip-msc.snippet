@@ -1,0 +1,9 @@
+# Pip-USB-Laufwerk (PIPDATA) fuer LG/webOS: MSC-Funktion ans Gadget haengen
+if [ -d /sys/kernel/config/usb_gadget/g1/functions ] && [ -f /root/pip-mass.img ]; then
+  echo "" > /sys/kernel/config/usb_gadget/g1/UDC 2>/dev/null || true
+  sleep 1
+  mkdir -p /sys/kernel/config/usb_gadget/g1/functions/mass_storage.usb0 2>/dev/null || true
+  echo /root/pip-mass.img > /sys/kernel/config/usb_gadget/g1/functions/mass_storage.usb0/lun.0/file 2>/dev/null || true
+  ln -s /sys/kernel/config/usb_gadget/g1/functions/mass_storage.usb0 /sys/kernel/config/usb_gadget/g1/configs/b.1/f3 2>/dev/null || true
+  echo 11271000.usb > /sys/kernel/config/usb_gadget/g1/UDC 2>/dev/null || true
+fi

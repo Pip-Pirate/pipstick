@@ -1,0 +1,18 @@
+# Never commit device images/backups/bonds/keys or private material
+*.img
+*.bin
+*.gz
+*.zip
+*.tar
+*.tar.*
+*.gpg
+*.kdbx
+*.bond
+*.key
+*.pem
+*.ovpn
+*.pcap
+*.cap
+/backups/
+/vendor/
+/private/

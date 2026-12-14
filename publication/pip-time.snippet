@@ -1,0 +1,4 @@
+# Pip-Uhr: kein RTC -> erst Router/Netz-NTP, sonst gespeicherte Zeit (12.12.)
+if [ -x /usr/sbin/ntpdate ]; then ntpdate -u 192.168.1.1 >/dev/null 2>&1 || ntpdate -u pool.ntp.org >/dev/null 2>&1 || true; fi
+if [ "$(date +%s)" -lt 1000000000 ] && [ -f /root/.pip-time ]; then date -s @$(cat /root/.pip-time) >/dev/null 2>&1 || true; fi
+date +%s > /root/.pip-time 2>/dev/null || true
