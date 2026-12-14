@@ -16,3 +16,7 @@
 /backups/
 /vendor/
 /private/
+
+# Python cache
+__pycache__/
+*.pyc
