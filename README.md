@@ -2,7 +2,9 @@
 
 > **BY PIP — more than Open Source... FREE <3**
 
-Native **Debian 12 (armhf)** bring-up on a **Fire TV Stick 4K 1st gen** (AFTMM / `mantis`, MT8695) — **no chroot, no mainline kernel**. Stock bootloader + stock vendor kernel 4.4.120+ + custom initramfs, then `switch_root` into Debian.
+Native **Debian 12 (armhf)** bring-up on a **Fire TV Stick 4K 1st gen** (AFTMM / `mantis`, MT8695) — **no chroot, no mainline kernel**.
+
+Confirmed retail model: **E9L29Y** (Fire TV Stick 4K, 1st gen, 2018). Other Fire TV models/cubes need their own bring-up and are not supported. Stock bootloader + stock vendor kernel 4.4.120+ + custom initramfs, then `switch_root` into Debian.
 
 ![PipSticK framebuffer terminal](publication/pipstick-terminal.png)
 

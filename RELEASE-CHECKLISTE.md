@@ -30,3 +30,17 @@ Stand: 14.12.2026. Externes Posten (GitHub/XDA/Reddit) erst nach Alex' ausdrück
 ## Bewusst NICHT im Release
 
 - `00_Live-Stand-pip-notes/` (Archiv-Snapshot), Backups/Images/ZIPs, `05_Kern/zugaenge/`, Bonds, WLAN-Configs, private Notizen/Tagebücher, Geräte-Serien/MACs/IPs aus dem Heimnetz, Session-Exporte.
+
+## Veröffentlicht (14.12.2026)
+
+- [x] GitHub-Repo erstellt und veröffentlicht: `https://github.com/Pip-Pirate/pipstick` (mit vollständiger GPL-3.0-LICENSE aus dem GitHub-Setup).
+- [x] Inhalt: nur eigene Quellen/Skripte/Doku/Screenshots; keine Vendor-Binaries/Images/Bonds/Zugänge. Python-Cache-Artefakte nach dem Push entfernt.
+- [x] Release `v0.1.0` veröffentlicht: `https://github.com/Pip-Pirate/pipstick/releases/tag/v0.1.0`.
+- [x] C/C++-Syntaxchecks (mit `font.h` aus `prep/testboot/`) und Shell-/Python-Syntaxchecks OK.
+- [ ] XDA: Account/CAPTCHA/Anmeldung erforderlich — Entwurf noch zu posten (mit Link auf GitHub).
+- [ ] Reddit: nach XDA; Entwurf `publication/reddit-post.md` + Screenshot `pipstick-terminal.png`.
+
+### Ergänzung 14.12.2026 (Community-Feedback)
+
+- [x] E9L29Y (Fire TV Stick 4K 1. Gen, 2018) als bestätigtes Zielmodell in `PIPLINUX-SBC-AKTUELL.md` und GitHub-README ergänzt.
+- [ ] Antwort an den Reddit-Kommentar formuliert (Deadline/Posting offen); Inhalt: E9L29Y = mantis, Repo/Release live, andere Modelle eigene Ports, Use-Cases ehrlich eingeordnet.

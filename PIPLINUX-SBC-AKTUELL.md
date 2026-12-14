@@ -10,6 +10,7 @@ Diese Datei ersetzt ältere Zwischenstände, insbesondere:
 ## Gerät und System
 
 - Fire TV Stick 4K (1. Gen), AFTMM / `mantis`, MediaTek MT8695, 32-bit (`armeabi-v7a`/`armv7l`), ca. 1,3 GB RAM, 8 GB eMMC.
+- Handelsmodell **E9L29Y** (Fire TV Stick 4K, 1. Gen, 2018) ist als Zielhardware bestätigt (Community-Rückmeldung 14.12.2026). Andere Sticks/Cubes (z. B. 4K Max, Cube 2, Stick 2) sind eigene Ports und nicht unterstützt.
 - Projektname: **Pip-Linux-SBC**, Rufname: **PipStick** / **PipSticK**.
 - Natives **Debian 12 (bookworm, armhf)** auf der `userdata`-Partition, kein Chroot.
 - Boot: Stock-LK-Bootloader + gespleißtes Boot-Image (1024-Byte-Preheader, Android-Header bei Offset 1024, PageSize 2048), Vendor-Kernel **4.4.120+** unverändert, eigenes Initramfs (`publication/init-v26`), dann `switch_root`.
